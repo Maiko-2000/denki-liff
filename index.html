@@ -8,7 +8,7 @@
 <style>
   :root{
     --bg:#F6F5F1; --card:#fff; --ink:#2B2B2B; --sub:#6B6B6B; --line:#E2DED5;
-    --main:#2E7D5B; --main-d:#22634A; --w1:#F2C94C; --w2:#F2994A; --w3:#E05A5A;
+    --main:#2E7D5B; --main-d:#22634A; --w1:#F2C94C; --w2:#F2994A; --w3:#E05A5A; --nn:#9B7BC8;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink);
@@ -18,20 +18,28 @@
   .top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 12px}
   .top h1{font-size:22px;margin:0}
   .top .me{color:var(--sub);font-size:15px}
+  .lead{color:var(--sub);margin:0 2px 6px}
   .seg{display:flex;background:#E9E6DE;border-radius:14px;padding:4px;margin-bottom:10px}
   .seg button{flex:1;border:0;background:transparent;padding:10px 4px;border-radius:10px;font-size:17px;font-weight:600;color:var(--sub)}
   .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .nav button{border:2px solid var(--line);background:#fff;border-radius:14px;min-height:58px;font-size:16px;font-weight:700;padding:4px;position:relative}
+  .badge{display:inline-block;min-width:22px;font-size:13px;font-weight:700;background:var(--w3);color:#fff;border-radius:99px;padding:0 6px;margin-left:4px;vertical-align:2px}
+  .banner{display:block;width:100%;text-align:left;border:0;background:#FFF1A6;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-weight:700}
   h2{font-size:17px;color:var(--sub);margin:20px 4px 8px}
   .card{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
     border-left:8px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
   .card:active{background:#F0EEE8}
   .card.w1{border-left-color:var(--w1)} .card.w2{border-left-color:var(--w2)} .card.w3{border-left-color:var(--w3)}
+  .card.nn{border-left-color:var(--nn)}
   .card .when{font-size:15px;color:var(--sub)}
   .card .who{font-size:21px;font-weight:700;margin:2px 0}
   .card .what{font-size:16px}
-  .card .foot{display:flex;gap:12px;font-size:14px;color:var(--sub);margin-top:6px}
+  .card .foot{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--sub);margin-top:6px}
   .tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:99px;background:#EEE;margin-left:6px;vertical-align:2px}
   .tag.urgent{background:#FDE2E2;color:#B42318}
+  .tag.nn{background:#EFE6FA;color:#5B3D8C}
+  .tag.me{background:var(--main);color:#fff}
   .empty{color:var(--sub);text-align:center;padding:28px 0}
   .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(246,245,241,.96);border-top:1px solid var(--line);
     padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
@@ -48,12 +56,34 @@
   .info dl{display:grid;grid-template-columns:5.5em 1fr;gap:6px 8px;margin:10px 0 0}
   .info dt{color:var(--sub);font-size:15px;padding-top:2px} .info dd{margin:0}
   .info a{color:var(--main);font-weight:700}
-  .info .join{width:100%;margin-top:12px;min-height:52px;font-size:18px}  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .info .join{width:100%;margin-top:12px;min-height:52px;font-size:18px}
+  .note{background:#EFE6FA;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:16px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
   .grid button{border:0;padding:0;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#DDD8CC;font-size:28px}
   .grid img{width:100%;height:100%;object-fit:cover;display:block}
-  label.field{display:block;margin:14px 0}
-  label.field span{display:block;font-weight:700;margin-bottom:6px}
-  label.field input{width:100%;font-size:20px;padding:14px;border-radius:12px;border:2px solid var(--line);background:#fff}
+  label.field,.field{display:block;margin:14px 0}
+  .field>span{display:block;font-weight:700;margin-bottom:6px}
+  .field>span small{font-weight:400;color:var(--sub);font-size:15px;margin-left:6px}
+  .field input,.field textarea{width:100%;font:inherit;font-size:20px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#fff}
+  .field textarea{min-height:110px;resize:vertical}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips button{border:2px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font-size:17px;font-weight:700}
+  .chips button.on{background:var(--main);border-color:var(--main);color:#fff}
+  .check{display:flex;align-items:center;gap:10px;font-weight:700;margin:16px 2px}
+  .check input{width:26px;height:26px}
+  .sbox{display:flex;gap:8px;margin-bottom:10px}
+  .sbox input{flex:1;min-width:0;font-size:20px;padding:12px 14px;border-radius:12px;border:2px solid var(--line)}
+  .sbox .btn{min-height:54px;flex:0 0 auto}
+  .memo{background:#fff;border:1px solid var(--line);border-left:8px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .memo.mine{border-left-color:var(--main)}
+  .memo.done{opacity:.6}
+  .memo .head{font-size:14px;color:var(--sub)}
+  .memo .cust{font-weight:700;font-size:19px;margin-top:2px}
+  .memo .cust a{color:var(--main);font-size:17px;margin-left:8px}
+  .memo .text{margin:4px 0 2px;white-space:pre-wrap}
+  .memo .acts{display:flex;gap:8px;margin-top:10px}
+  .memo .acts button{flex:1;min-height:48px;font-size:17px}
   .cal-head{display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px}
   .cal-head b{font-size:20px}
   .cal-head button{border:2px solid var(--line);background:#fff;border-radius:12px;width:52px;height:44px;font-size:20px}
@@ -74,7 +104,7 @@
   #viewer{position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;z-index:11}
   #viewer.on{display:flex} #viewer img{max-width:100%;max-height:100%}
   #viewer .x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;background:rgba(255,255,255,.9);border:0;border-radius:99px;font-size:18px;font-weight:700;padding:10px 16px}
-  #toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#2B2B2B;color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;display:none;z-index:12}
+  #toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#2B2B2B;color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;display:none;z-index:12;white-space:nowrap}
   .pick{width:100%;margin-bottom:10px;font-size:22px}
   .pick.other{color:var(--sub);font-size:18px;min-height:52px}
   .msg{text-align:center;padding:60px 10px}
@@ -93,7 +123,14 @@ const LIFF_ID = '2013022606-XmU6JmzJ';               // 設定メモ①
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbxDwg8C4m5_5z8-OqxH7QSujmj7w41KbHEeYCOEUrmzIZ4dyaCC5MxH7ESMAMQdEehv/exec';  // 設定メモ④
 
 /* ===== 状態 ===== */
-const S = { me: null, jobs: [], scope: 'mine', view: 'list', cal: null, selDay: null, job: null, photos: [], screen: 'home' };
+const NO_NAME = '名前未定';
+const KINDS = ['工事', '設置', '修理', '点検', 'その他'];
+const S = { me: null, jobs: [], customers: [], staff: [], memos: [], scope: 'mine', view: 'list', cal: null, selDay: null,
+  job: null, photos: [], screen: 'home',
+  search: { q: '', kind: '', res: null, total: 0 },
+  uke: { tab: 'new', writing: false } };
+let D = {};   // 受付の入力中の内容
+let MD = {};  // 連絡メモの入力中の内容
 const $app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -106,6 +143,16 @@ function jpDate(s) {
   const [y, m, d] = s.split('-').map(Number);
   return `${m}/${d}（${W[new Date(y, m - 1, d).getDay()]}）`;
 }
+function fullDate(s) {
+  if (!s) return '';
+  const [y, m, d] = s.split('-').map(Number);
+  return y === now.getFullYear() ? jpDate(s) : `${y}/${m}/${d}`;
+}
+const telLink = t => t ? `<a href="tel:${esc(t.replace(/[^\d+]/g, ''))}">${esc(t)}</a>` : '';
+const custName = c => c === NO_NAME || !c ? 'お名前未確認' : `${c} 様`;
+function resetDraft() { D = { customer: '', tel: '', addr: '', content: '', kind: '', urgency: '普通', method: '電話', sdate: '', stime: '', self: false, fromMemo: '' }; }
+function resetMemoDraft() { MD = { to: '全員', customer: '', tel: '', text: '' }; }
+resetDraft(); resetMemoDraft();
 
 /* ===== 通信 ===== */
 async function api(action, data = {}) {
@@ -139,6 +186,27 @@ function showError(e) {
   $app.innerHTML = `<div class="wrap"><div class="msg"><div class="big">うまく開けませんでした</div>
     <p>${esc(e.message)}</p><button class="btn main" onclick="location.reload()">もう一度読み込む</button></div></div>`;
 }
+const customerList = () => `<datalist id="custlist">${S.customers.map(c => `<option value="${esc(c)}">`).join('')}</datalist>`;
+
+/* ===== 画面の行き来 ===== */
+// リッチメニューから直接開いた画面でも「もどる」で予定に行けるように、深さを覚えておく
+const depth = () => (history.state && history.state.d) || 0;
+function go(s) { history.pushState({ s, d: depth() + 1 }, ''); }
+function back() {
+  if (depth() > 0) history.back();
+  else { history.replaceState({ s: 'home', d: 0 }, ''); renderHome(); window.scrollTo(0, 0); }
+}
+function show(s) {
+  if (s === 'job' && S.job) renderJob();
+  else if (s === 'search') renderSearch();
+  else if (s === 'uke') renderUke();
+  else if (s === 'unsch') openUnscheduled();
+  else renderHome();
+}
+window.addEventListener('popstate', ev => {
+  closeViewer();
+  show(ev.state && ev.state.s);
+});
 
 /* ===== 起動 ===== */
 (async () => {
@@ -149,23 +217,22 @@ function showError(e) {
     if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
     if (!GAS_URL.startsWith('https://')) throw new Error('GAS_URL がまだ設定されていません。');
     await loadList();
-    history.replaceState({ s: 'home' }, '');
-    const page = new URLSearchParams(location.search).get('page');
-    if (page === 'unscheduled') openUnscheduled(); else renderHome();
+    startPage();
     done();
   } catch (e) { showError(e); }
 })();
 
-window.addEventListener('popstate', ev => {
-  closeViewer();
-  const s = ev.state && ev.state.s;
-  if (s === 'job' && S.job) renderJob(); else { S.screen = 'home'; renderHome(); }
-});
-function go(s) { history.pushState({ s }, ''); }
+function startPage() {
+  const page = new URLSearchParams(location.search).get('page');
+  const s = { unscheduled: 'unsch', search: 'search', uketsuke: 'uke', memo: 'uke' }[page] || 'home';
+  if (page === 'memo') S.uke.tab = 'memo';
+  history.replaceState({ s, d: 0 }, '');
+  if (s === 'search') openSearch(false); else show(s);
+}
 
 async function loadList() {
   const j = await api('list');
-  S.me = j.me; S.jobs = j.jobs; S.customers = j.customers || [];
+  S.me = j.me; S.jobs = j.jobs; S.customers = j.customers || []; S.staff = j.staff || []; S.memos = j.memos || [];
 }
 
 /* ===== 初めて開いた人：名前を選ぶ ===== */
@@ -183,7 +250,7 @@ async function register(name) {
   try {
     await api('register', { name });
     await loadList();
-    renderHome(); done();
+    startPage(); done();
     toast('登録しました');
   } catch (e) { showError(e); }
 }
@@ -191,24 +258,28 @@ async function register(name) {
 /* ===== ホーム（予定） ===== */
 function mine() { return S.scope === 'mine' ? S.jobs.filter(j => j.staffs.includes(S.me.name)) : S.jobs; }
 const staffText = j => j.staffs.length ? j.staffs.join('・') : '未定';
+const openMemos = () => S.memos.filter(m => !m.done);
+const forMe = m => m.to === '全員' || m.to === S.me.name;
 
-function card(j) {
+function card(j, opt = {}) {
   let when;
-  if (j.sdate) when = `${jpDate(j.sdate)} ${esc(j.stime)}`;
+  if (opt.search) when = `${fullDate(j.sdate || j.date)}・${esc(j.status)}`;
+  else if (j.sdate) when = `${jpDate(j.sdate)} ${esc(j.stime)}`;
   else if (j.status === '日程未定') when = `日程未定・受付から${j.elapsed}日`;
   else when = jpDate(j.date);
-  return `<button class="card w${j.warn}" onclick="openJob('${esc(j.id)}')">
-    <div class="when">${when}${j.urgency === '急ぎ' && j.status === '日程未定' ? '<span class="tag urgent">急ぎ</span>' : ''}${j.kind ? `<span class="tag">${esc(j.kind)}</span>` : ''}</div>
-    <div class="who">${esc(j.customer)} 様</div>
+  const nn = j.status === '名前確認待ち';
+  return `<button class="card w${j.warn}${nn ? ' nn' : ''}" onclick="openJob('${esc(j.id)}')">
+    <div class="when">${when}${j.urgency === '急ぎ' && j.status === '日程未定' ? '<span class="tag urgent">急ぎ</span>' : ''}${nn ? '<span class="tag nn">名前確認待ち</span>' : ''}${j.kind ? `<span class="tag">${esc(j.kind)}</span>` : ''}</div>
+    <div class="who">${esc(custName(j.customer))}</div>
     <div class="what">${esc(j.content)}</div>
-    <div class="foot"><span>📷 ${j.count}枚</span>${S.scope === 'all' || j.staffs.length > 1 ? `<span>担当：${esc(staffText(j))}</span>` : ''}${j.addr ? `<span>${esc(j.addr)}</span>` : ''}</div>
+    <div class="foot"><span>📷 ${j.count}枚</span>${opt.search || S.scope === 'all' || j.staffs.length > 1 ? `<span>担当：${esc(staffText(j))}</span>` : ''}${j.addr ? `<span>${esc(j.addr)}</span>` : ''}</div>
   </button>`;
 }
 // 「9:00」と「16:00」を正しく並べる。時刻のない予定は、その日の最後に
 const tkey = t => { const m = String(t || '').match(/(\d{1,2}):(\d{2})/); return m ? m[1].padStart(2, '0') + m[2] : '9999'; };
 const byTime = (a, b) => (a.sdate + tkey(a.stime)).localeCompare(b.sdate + tkey(b.stime));
-function section(title, list) {
-  return `<h2>${title}（${list.length}件）</h2>` + (list.length ? list.map(card).join('') : '<div class="empty">ありません</div>');
+function section(title, list, opt) {
+  return `<h2>${title}（${list.length}件）</h2>` + (list.length ? list.map(j => card(j, opt)).join('') : '<div class="empty">ありません</div>');
 }
 
 function renderHome() {
@@ -229,8 +300,14 @@ function renderHome() {
   } else {
     body = renderCal(js);
   }
+  const open = openMemos();
+  const mineCnt = open.filter(forMe).length;
   $app.innerHTML = `<div class="wrap">
     <div class="top"><h1>予定</h1><span class="me">${esc(S.me.name)}さん</span></div>
+    <div class="nav"><button onclick="openUke('new')">📝 受付</button>
+      <button onclick="openUke('memo')">☎ 連絡メモ${open.length ? `<span class="badge">${open.length}</span>` : ''}</button>
+      <button onclick="openSearch()">🔍 さがす</button></div>
+    ${mineCnt ? `<button class="banner" onclick="openUke('memo')">☎ あなたあて・全員あての連絡メモが ${mineCnt}件 あります ＞</button>` : ''}
     <div class="seg"><button class="${S.scope === 'mine' ? 'on' : ''}" onclick="setScope('mine')">自分の予定</button>
       <button class="${S.scope === 'all' ? 'on' : ''}" onclick="setScope('all')">全員の予定</button></div>
     <div class="seg"><button class="${S.view === 'list' ? 'on' : ''}" onclick="setView('list')">📋 リスト</button>
@@ -286,18 +363,19 @@ async function openJob(id, push = true) {
 function renderJob() {
   S.screen = 'job';
   const j = S.job;
-  const when = j.sdate ? `${jpDate(j.sdate)} ${esc(j.stime)}` : (j.status === '日程未定' ? '日程未定' : jpDate(j.date));
+  const when = j.sdate ? `${fullDate(j.sdate)} ${esc(j.stime)}` : (j.status === '日程未定' ? '日程未定' : fullDate(j.date));
   const rows = [
     ['予定', when], ['内容', esc(j.content)], ['区分', esc(j.kind)], ['場所', esc(j.addr)],
-    ['電話', j.tel ? `<a href="tel:${esc(j.tel.replace(/[^\d+]/g, ''))}">${esc(j.tel)}</a>` : ''],
+    ['電話', telLink(j.tel)],
     ['施工担当', esc(staffText(j))], ['受付', esc([j.receiver, j.method].filter(Boolean).join('・'))],
     ['状態', esc(j.status)], ['メモ', esc(j.memo)],
   ].filter(r => r[1]);
   const joined = j.staffs.includes(S.me.name);
   const thumbs = S.photos.map(p => `<button onclick="viewPhoto('${esc(p.fileId)}')">${p.thumb ? `<img src="${esc(p.thumb)}" alt="">` : '📷'}</button>`).join('');
   $app.innerHTML = `<div class="wrap">
-    <button class="back" onclick="history.back()">← もどる</button>
-    <div class="info"><div class="who">${esc(j.customer)} 様</div>
+    <button class="back" onclick="back()">← もどる</button>
+    <div class="info"><div class="who">${esc(custName(j.customer))}</div>
+      ${j.customer === NO_NAME ? '<div class="note">お名前がわかったら、事務所で受付表の「お客様名」を直してください。写真の名前も自動で直ります。</div>' : ''}
       <dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
       <button class="btn sub join" onclick="toggleJoin(${!joined})">${joined ? '担当から外れる' : '🙋 自分も担当に入る'}</button></div>
     <h2>写真（${S.photos.length}枚）</h2>
@@ -389,39 +467,211 @@ function closeViewer() { document.getElementById('viewer').classList.remove('on'
 function openUnscheduled() {
   S.screen = 'unsch';
   $app.innerHTML = `<div class="wrap">
-    <button class="back" onclick="history.back()">← もどる</button>
+    <button class="back" onclick="back()">← もどる</button>
     <div class="top"><h1>予定外の写真</h1></div>
-    <p style="color:var(--sub);margin-top:0">お客様名を入れて、写真を選ぶだけで保存できます。</p>
-    <label class="field"><span>お客様名（必須）</span><input id="ucust" list="custlist" placeholder="例：青木 静子" autocomplete="off"></label>
-    <datalist id="custlist">${(S.customers || []).map(c => `<option value="${esc(c)}">`).join('')}</datalist>
-    <label class="field"><span>ひとことメモ（なくてもOK）</span><input id="umemo" placeholder="例：照明の交換" autocomplete="off"></label>
+    <p class="lead">お客様名を入れて、写真を選ぶだけで保存できます。</p>
+    <label class="field"><span>お客様名<small>わからなければ空のままでOK</small></span><input id="ucust" list="custlist" placeholder="例：青木 静子" autocomplete="off"></label>
+    ${customerList()}
+    <label class="field"><span>場所<small>なくてもOK</small></span><input id="uplace" placeholder="例：みどり町の角の青い屋根" autocomplete="off"></label>
+    <label class="field"><span>ひとことメモ<small>なくてもOK</small></span><input id="umemo" placeholder="例：照明の交換" autocomplete="off"></label>
+    <p class="lead">お名前が空のときは「名前未定」で保存します。あとで事務所で受付表のお客様名を直してください。</p>
   </div>
-  <div class="bar"><label class="btn main" onclick="return checkName()">📷 写真を選んで保存
+  <div class="bar"><label class="btn main">📷 写真を選んで保存
     <input type="file" accept="image/*" multiple onchange="saveUnscheduled(this)"></label></div>`;
-}
-function checkName() {
-  const v = document.getElementById('ucust').value.trim();
-  if (!v) { alert('先にお客様名を入れてください'); document.getElementById('ucust').focus(); return false; }
-  return true;
 }
 async function saveUnscheduled(input) {
   const files = Array.from(input.files || []);
   input.value = '';
   if (!files.length) return;
   const customer = document.getElementById('ucust').value.trim();
+  const place = document.getElementById('uplace').value.trim();
   const memo = document.getElementById('umemo').value.trim();
   loading('保存の準備をしています…');
   try {
-    const { id } = await api('unscheduled', { customer, memo });
+    const { id } = await api('unscheduled', { customer, place, memo });
     const saved = await uploadFiles(files, id);
     loading();
     await loadList();
     const j = await api('job', { id });
     S.job = j.job; S.photos = j.photos;
-    history.replaceState({ s: 'job' }, '');
+    history.replaceState({ s: 'job', d: depth() }, '');
     renderJob(); done(); window.scrollTo(0, 0);
     if (saved) toast(`${saved}枚 保存しました`);
   } catch (e) { done(); alert(e.message); }
+}
+
+/* ===== さがす（過去の施工・写真） ===== */
+function openSearch(push = true) {
+  if (push) go('search');
+  if (S.search.res) renderSearch(); else doSearch();
+}
+function renderSearch() {
+  S.screen = 'search';
+  const s = S.search;
+  const title = s.q || s.kind
+    ? `見つかった施工${s.total > s.res.length ? `（新しい${s.res.length}件を表示）` : ''}`
+    : '写真のある現場（新しい順）';
+  $app.innerHTML = `<div class="wrap">
+    <button class="back" onclick="back()">← もどる</button>
+    <div class="top"><h1>さがす</h1></div>
+    <form class="sbox" onsubmit="doSearch();return false">
+      <input id="sq" type="search" list="custlist" enterkeyhint="search" placeholder="お客様名・住所・内容" value="${esc(s.q)}" autocomplete="off">
+      <button class="btn main">🔍</button></form>
+    ${customerList()}
+    <div class="chips">${['', ...KINDS].map(k => `<button class="${s.kind === k ? 'on' : ''}" onclick="setKind('${k}')">${k || 'すべて'}</button>`).join('')}</div>
+    ${(s.res || []).length ? `<h2>${title}（${s.total}件）</h2>` + s.res.map(j => card(j, { search: true })).join('')
+      : `<div class="empty">${s.q || s.kind ? '見つかりませんでした。<br>名前の一部（「あおき」「青」など）でも探せます。' : 'まだ写真のある現場はありません。'}</div>`}
+  </div>`;
+}
+function setKind(k) { S.search.kind = k; doSearch(); }
+async function doSearch() {
+  const el = document.getElementById('sq');
+  if (el) { S.search.q = el.value.trim(); el.blur(); }
+  loading('さがしています…');
+  try {
+    const r = await api('search', { q: S.search.q, kind: S.search.kind });
+    S.search.res = r.jobs; S.search.total = r.total;
+    renderSearch(); done(); window.scrollTo(0, 0);
+  } catch (e) { done(); toast(e.message); }
+}
+
+/* ===== 受付・連絡メモ ===== */
+function openUke(tab) {
+  S.uke.tab = tab; S.uke.writing = false;
+  go('uke'); renderUke(); window.scrollTo(0, 0);
+  if (tab === 'memo') refreshMemos(true);
+}
+function setUkeTab(tab) {
+  S.uke.tab = tab; S.uke.writing = false; renderUke(); window.scrollTo(0, 0);
+  if (tab === 'memo') refreshMemos(true);
+}
+function renderUke() {
+  S.screen = 'uke';
+  const open = openMemos().length;
+  const head = `<div class="wrap">
+    <button class="back" onclick="back()">← もどる</button>
+    <div class="top"><h1>受付・連絡メモ</h1><span class="me">${esc(S.me.name)}さん</span></div>
+    <div class="seg"><button class="${S.uke.tab === 'new' ? 'on' : ''}" onclick="setUkeTab('new')">📝 新しい受付</button>
+      <button class="${S.uke.tab === 'memo' ? 'on' : ''}" onclick="setUkeTab('memo')">☎ 連絡メモ${open ? `<span class="badge">${open}</span>` : ''}</button></div>`;
+  $app.innerHTML = head + (S.uke.tab === 'new' ? ukeForm() : memoBody());
+}
+
+/* --- 新しい受付 --- */
+function chips(field, list, labels) {
+  return `<div class="chips">${list.map((v, i) => `<button type="button" class="${D[field] === v ? 'on' : ''}"
+    onclick="pickChip(this,'${field}','${v}')">${labels ? labels[i] : v}</button>`).join('')}</div>`;
+}
+function pickChip(el, field, v) {
+  D[field] = D[field] === v && field === 'kind' ? '' : v; // 区分はもう一度押すと外せる
+  el.parentNode.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+  if (D[field]) el.classList.add('on');
+}
+function ukeForm() {
+  return `${D.fromMemo ? '<div class="note">連絡メモの内容を入れました。受付すると、そのメモは「済み」になります。</div>' : ''}
+    <label class="field"><span>お客様名<small>わからなければ空のままでOK</small></span>
+      <input list="custlist" value="${esc(D.customer)}" oninput="D.customer=this.value" placeholder="例：青木 静子" autocomplete="off"></label>
+    ${customerList()}
+    <label class="field"><span>電話番号<small>名簿にある方は空でOK</small></span><input type="tel" value="${esc(D.tel)}" oninput="D.tel=this.value" placeholder="例：090-0000-0000"></label>
+    <label class="field"><span>場所・住所<small>名簿にある方は空でOK</small></span><input value="${esc(D.addr)}" oninput="D.addr=this.value" placeholder="例：みどり町2-14"></label>
+    <label class="field"><span>依頼内容（必須）</span>
+      <textarea oninput="D.content=this.value" placeholder="例：エアコンが冷えない。リビングの1台">${esc(D.content)}</textarea></label>
+    <div class="field"><span>急ぎ度</span>${chips('urgency', ['急ぎ', '普通', 'いつでも'])}</div>
+    <div class="field"><span>区分<small>なくてもOK</small></span>${chips('kind', KINDS)}</div>
+    <div class="field"><span>受けた方法</span>${chips('method', ['電話', '店頭', '訪問先'])}</div>
+    <div class="row2">
+      <label class="field"><span>予定日<small>未定なら空</small></span><input type="date" value="${esc(D.sdate)}" oninput="D.sdate=this.value"></label>
+      <label class="field"><span>時刻</span><input type="time" value="${esc(D.stime)}" oninput="D.stime=this.value"></label>
+    </div>
+    <label class="check"><input type="checkbox" ${D.self ? 'checked' : ''} onchange="D.self=this.checked"> 自分が施工担当に入る</label>
+  </div>
+  <div class="bar"><button class="btn main" onclick="submitUke()">✔ 受付する</button></div>`;
+}
+async function submitUke() {
+  if (!D.content.trim()) { alert('「依頼内容」を入れてください'); return; }
+  if (!D.customer.trim() && !D.tel.trim() && !confirm('お客様名も電話番号もありません。\n「名前未定」で受付しますか？')) return;
+  loading('受付しています…');
+  try {
+    const r = await api('create', D);
+    if (D.fromMemo) { try { await api('memo_done', { id: D.fromMemo, done: true }); } catch (e) { /* 受付はできているので続ける */ } }
+    resetDraft();
+    await loadList();
+    S.job = r.job; S.photos = r.photos;
+    history.replaceState({ s: 'job', d: depth() }, '');
+    renderJob(); done(); window.scrollTo(0, 0);
+    toast(`受付しました（${r.job.id}）`);
+  } catch (e) { done(); alert(e.message); }
+}
+
+/* --- 連絡メモ --- */
+function memoCard(m) {
+  const mine = !m.done && forMe(m);
+  return `<div class="memo ${mine ? 'mine' : ''} ${m.done ? 'done' : ''}">
+    <div class="head">${esc(m.at)}　${esc(m.by)} → ${m.to === S.me.name ? '<span class="tag me">あなた</span>' : esc(m.to)}</div>
+    ${m.customer || m.tel ? `<div class="cust">${esc(m.customer)}${telLink(m.tel)}</div>` : ''}
+    <div class="text">${esc(m.text)}</div>
+    ${m.done
+      ? `<div class="head">✔ 済み：${esc(m.doneBy)} ${esc(m.doneAt)}</div>
+         <div class="acts"><button class="btn sub" onclick="memoDone('${esc(m.id)}', false)">未対応にもどす</button></div>`
+      : `<div class="acts"><button class="btn sub" onclick="memoToUke('${esc(m.id)}')">📝 受付にする</button>
+         <button class="btn main" onclick="memoDone('${esc(m.id)}', true)">✔ 済み</button></div>`}
+  </div>`;
+}
+function memoBody() {
+  if (S.uke.writing) return memoForm();
+  const open = openMemos();
+  const doneList = S.memos.filter(m => m.done);
+  return `<h2>未対応（${open.length}件）</h2>
+    ${open.length ? open.map(memoCard).join('') : '<div class="empty">ありません</div>'}
+    ${doneList.length ? `<h2>済み（最近）</h2>` + doneList.map(memoCard).join('') : ''}
+  </div>
+  <div class="bar"><button class="btn sub" onclick="refreshMemos()">↻</button>
+    <button class="btn main" onclick="startMemo()">＋ 連絡メモを書く</button></div>`;
+}
+function memoForm() {
+  const tos = ['全員', ...S.staff.filter(n => n !== S.me.name), S.me.name];
+  return `<h2>連絡メモを書く</h2>
+    <div class="field"><span>だれへ</span><div class="chips">${tos.map(n => `<button type="button" class="${MD.to === n ? 'on' : ''}"
+      onclick="MD.to='${esc(n)}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${n === S.me.name ? '自分' : esc(n)}</button>`).join('')}</div></div>
+    <label class="field"><span>お客様名<small>なくてもOK</small></span><input list="custlist" value="${esc(MD.customer)}" oninput="MD.customer=this.value" autocomplete="off" placeholder="例：坂本 よし子"></label>
+    ${customerList()}
+    <label class="field"><span>電話番号<small>折り返し先など</small></span><input type="tel" value="${esc(MD.tel)}" oninput="MD.tel=this.value"></label>
+    <label class="field"><span>内容（必須）</span><textarea oninput="MD.text=this.value" placeholder="例：何時ごろ来られるか、折り返しの電話がほしいそうです">${esc(MD.text)}</textarea></label>
+  </div>
+  <div class="bar"><button class="btn sub" onclick="S.uke.writing=false;renderUke()">やめる</button>
+    <button class="btn main" onclick="saveMemo()">✔ 書きこむ</button></div>`;
+}
+function startMemo() { resetMemoDraft(); S.uke.writing = true; renderUke(); window.scrollTo(0, 0); }
+async function saveMemo() {
+  if (!MD.text.trim()) { alert('「内容」を入れてください'); return; }
+  loading('書きこんでいます…');
+  try {
+    const r = await api('memo_add', MD);
+    S.memos = r.memos; S.uke.writing = false; resetMemoDraft();
+    renderUke(); done(); window.scrollTo(0, 0); toast('書きこみました');
+  } catch (e) { done(); alert(e.message); }
+}
+async function memoDone(id, isDone) {
+  loading();
+  try {
+    const r = await api('memo_done', { id, done: isDone });
+    S.memos = r.memos; renderUke(); done(); toast(isDone ? '済みにしました' : '未対応にもどしました');
+  } catch (e) { done(); toast(e.message); }
+}
+function memoToUke(id) {
+  const m = S.memos.find(x => x.id === id);
+  resetDraft();
+  Object.assign(D, { customer: m.customer.replace(/様.*$/, '').trim(), tel: m.tel, content: m.text, fromMemo: m.id });
+  setUkeTab('new');
+}
+// 開いたときは今ある内容をすぐ出して、うしろで最新にする
+async function refreshMemos(quiet) {
+  if (!quiet) loading('更新しています…');
+  try {
+    const r = await api('memos');
+    S.memos = r.memos;
+    if (S.screen === 'uke' && S.uke.tab === 'memo' && !S.uke.writing) renderUke();
+    done();
+  } catch (e) { done(); if (!quiet) toast(e.message); }
 }
 </script>
 </body>
