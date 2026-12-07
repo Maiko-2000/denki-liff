@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>現場写真</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+  :root{
+    --bg:#F6F5F1; --card:#fff; --ink:#2B2B2B; --sub:#6B6B6B; --line:#E2DED5;
+    --main:#2E7D5B; --main-d:#22634A; --w1:#F2C94C; --w2:#F2994A; --w3:#E05A5A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:18px;line-height:1.5}
+  button{font:inherit;color:inherit}
+  .wrap{max-width:640px;margin:0 auto;padding:12px 14px calc(110px + env(safe-area-inset-bottom))}
+  .top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 12px}
+  .top h1{font-size:22px;margin:0}
+  .top .me{color:var(--sub);font-size:15px}
+  .seg{display:flex;background:#E9E6DE;border-radius:14px;padding:4px;margin-bottom:10px}
+  .seg button{flex:1;border:0;background:transparent;padding:10px 4px;border-radius:10px;font-size:17px;font-weight:600;color:var(--sub)}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  h2{font-size:17px;color:var(--sub);margin:20px 4px 8px}
+  .card{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
+    border-left:8px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .card:active{background:#F0EEE8}
+  .card.w1{border-left-color:var(--w1)} .card.w2{border-left-color:var(--w2)} .card.w3{border-left-color:var(--w3)}
+  .card .when{font-size:15px;color:var(--sub)}
+  .card .who{font-size:21px;font-weight:700;margin:2px 0}
+  .card .what{font-size:16px}
+  .card .foot{display:flex;gap:12px;font-size:14px;color:var(--sub);margin-top:6px}
+  .tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:99px;background:#EEE;margin-left:6px;vertical-align:2px}
+  .tag.urgent{background:#FDE2E2;color:#B42318}
+  .empty{color:var(--sub);text-align:center;padding:28px 0}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(246,245,241,.96);border-top:1px solid var(--line);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
+  .bar>*{max-width:612px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;border-radius:16px;border:0;
+    font-size:20px;font-weight:700;padding:0 18px;cursor:pointer}
+  .btn.main{background:var(--main);color:#fff;flex:1}
+  .btn.main:active{background:var(--main-d)}
+  .btn.sub{background:#fff;border:2px solid var(--line);color:var(--ink)}
+  .btn input{display:none}
+  .back{border:0;background:none;font-size:18px;color:var(--main);font-weight:700;padding:8px 0;margin-bottom:6px}
+  .info{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+  .info .who{font-size:24px;font-weight:700}
+  .info dl{display:grid;grid-template-columns:5.5em 1fr;gap:6px 8px;margin:10px 0 0}
+  .info dt{color:var(--sub);font-size:15px;padding-top:2px} .info dd{margin:0}
+  .info a{color:var(--main);font-weight:700}
+  .info .join{width:100%;margin-top:12px;min-height:52px;font-size:18px}  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .grid button{border:0;padding:0;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#DDD8CC;font-size:28px}
+  .grid img{width:100%;height:100%;object-fit:cover;display:block}
+  label.field{display:block;margin:14px 0}
+  label.field span{display:block;font-weight:700;margin-bottom:6px}
+  label.field input{width:100%;font-size:20px;padding:14px;border-radius:12px;border:2px solid var(--line);background:#fff}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px}
+  .cal-head b{font-size:20px}
+  .cal-head button{border:2px solid var(--line);background:#fff;border-radius:12px;width:52px;height:44px;font-size:20px}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .cal .dow{text-align:center;font-size:14px;color:var(--sub)}
+  .cal .d{border:0;background:#fff;border-radius:10px;min-height:54px;padding:4px 0;display:flex;flex-direction:column;align-items:center;font-size:16px}
+  .cal .d.out{visibility:hidden}
+  .cal .d.today{outline:3px solid var(--main)}
+  .cal .d.sel{background:var(--main);color:#fff}
+  .cal .d .n{font-size:12px;font-weight:700;background:var(--w2);color:#fff;border-radius:99px;padding:0 7px;margin-top:2px}
+  .cal .d.sel .n{background:#fff;color:var(--main)}
+  .sun{color:#C0392B} .sat{color:#2D6CB5}
+  #ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:10}
+  #ov.on{display:flex}
+  #ov .box{background:#fff;border-radius:16px;padding:22px 26px;font-size:19px;font-weight:700;text-align:center;max-width:80%;white-space:pre-line}
+  .spin{width:36px;height:36px;border:4px solid #DDD;border-top-color:var(--main);border-radius:50%;margin:0 auto 10px;animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  #viewer{position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;z-index:11}
+  #viewer.on{display:flex} #viewer img{max-width:100%;max-height:100%}
+  #viewer .x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;background:rgba(255,255,255,.9);border:0;border-radius:99px;font-size:18px;font-weight:700;padding:10px 16px}
+  #toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#2B2B2B;color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;display:none;z-index:12}
+  .pick{width:100%;margin-bottom:10px;font-size:22px}
+  .pick.other{color:var(--sub);font-size:18px;min-height:52px}
+  .msg{text-align:center;padding:60px 10px}
+  .msg .big{font-size:22px;font-weight:700;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="ov"><div class="box"><div class="spin"></div><div id="ovmsg">読み込み中…</div></div></div>
+<div id="viewer" onclick="closeViewer()"><img id="viewimg" alt=""><button class="x">✕ 閉じる</button></div>
+<div id="toast"></div>
+
+<script>
+/* ===== 設定（ここの2行だけ書きかえる） ===== */
+const LIFF_ID = '2013022606-XmU6JmzJ';               // 設定メモ①
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbxDwg8C4m5_5z8-OqxH7QSujmj7w41KbHEeYCOEUrmzIZ4dyaCC5MxH7ESMAMQdEehv/exec';  // 設定メモ④
+
+/* ===== 状態 ===== */
+const S = { me: null, jobs: [], scope: 'mine', view: 'list', cal: null, selDay: null, job: null, photos: [], screen: 'home' };
+const $app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const now = new Date();
+const TODAY = ymd(now);
+const TOMORROW = ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+const W = '日月火水木金土';
+function jpDate(s) {
+  if (!s) return '';
+  const [y, m, d] = s.split('-').map(Number);
+  return `${m}/${d}（${W[new Date(y, m - 1, d).getDay()]}）`;
+}
+
+/* ===== 通信 ===== */
+async function api(action, data = {}) {
+  let res;
+  try {
+    res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify({ action, idToken: liff.getIDToken(), ...data }) });
+  } catch (e) {
+    throw Object.assign(new Error('通信できませんでした。電波の良い所でもう一度お試しください。'), { code: 'net' });
+  }
+  const j = await res.json();
+  if (!j.ok) throw Object.assign(new Error(j.message), { code: j.code, data: j });
+  return j;
+}
+
+/* ===== 表示まわり ===== */
+function loading(msg) { document.getElementById('ovmsg').textContent = msg || '読み込み中…'; document.getElementById('ov').classList.add('on'); }
+function done() { document.getElementById('ov').classList.remove('on'); }
+function toast(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = 'none', 2500);
+}
+function showError(e) {
+  done();
+  if (e.code === 'unregistered') { renderRegister(e.data.names || []); return; }
+  if (e.code === 'pending') {
+    $app.innerHTML = `<div class="wrap"><div class="msg"><div class="big">登録の確認待ちです</div>
+      <p>管理者に「アプリに登録した」と伝えてください。<br>確認できると使えるようになります。</p>
+      <button class="btn main" onclick="location.reload()">もう一度たしかめる</button></div></div>`;
+    return;
+  }
+  $app.innerHTML = `<div class="wrap"><div class="msg"><div class="big">うまく開けませんでした</div>
+    <p>${esc(e.message)}</p><button class="btn main" onclick="location.reload()">もう一度読み込む</button></div></div>`;
+}
+
+/* ===== 起動 ===== */
+(async () => {
+  loading();
+  try {
+    if (LIFF_ID.startsWith('ここに')) throw new Error('index.html の LIFF_ID がまだ設定されていません。');
+    await liff.init({ liffId: LIFF_ID });
+    if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+    if (!GAS_URL.startsWith('https://')) throw new Error('GAS_URL がまだ設定されていません。');
+    await loadList();
+    history.replaceState({ s: 'home' }, '');
+    const page = new URLSearchParams(location.search).get('page');
+    if (page === 'unscheduled') openUnscheduled(); else renderHome();
+    done();
+  } catch (e) { showError(e); }
+})();
+
+window.addEventListener('popstate', ev => {
+  closeViewer();
+  const s = ev.state && ev.state.s;
+  if (s === 'job' && S.job) renderJob(); else { S.screen = 'home'; renderHome(); }
+});
+function go(s) { history.pushState({ s }, ''); }
+
+async function loadList() {
+  const j = await api('list');
+  S.me = j.me; S.jobs = j.jobs; S.customers = j.customers || [];
+}
+
+/* ===== 初めて開いた人：名前を選ぶ ===== */
+function renderRegister(names) {
+  $app.innerHTML = `<div class="wrap">
+    <div class="top"><h1>はじめまして</h1></div>
+    <p>あなたのお名前を押してください。</p>
+    ${names.map(n => `<button class="btn sub pick" onclick="register('${esc(n)}')">${esc(n)}</button>`).join('')}
+    <button class="btn sub pick other" onclick="register('')">この中にいない</button>
+  </div>`;
+}
+async function register(name) {
+  if (name && !confirm(`「${name}」で登録します。よろしいですか？`)) return;
+  loading('登録しています…');
+  try {
+    await api('register', { name });
+    await loadList();
+    renderHome(); done();
+    toast('登録しました');
+  } catch (e) { showError(e); }
+}
+
+/* ===== ホーム（予定） ===== */
+function mine() { return S.scope === 'mine' ? S.jobs.filter(j => j.staffs.includes(S.me.name)) : S.jobs; }
+const staffText = j => j.staffs.length ? j.staffs.join('・') : '未定';
+
+function card(j) {
+  let when;
+  if (j.sdate) when = `${jpDate(j.sdate)} ${esc(j.stime)}`;
+  else if (j.status === '日程未定') when = `日程未定・受付から${j.elapsed}日`;
+  else when = jpDate(j.date);
+  return `<button class="card w${j.warn}" onclick="openJob('${esc(j.id)}')">
+    <div class="when">${when}${j.urgency === '急ぎ' && j.status === '日程未定' ? '<span class="tag urgent">急ぎ</span>' : ''}${j.kind ? `<span class="tag">${esc(j.kind)}</span>` : ''}</div>
+    <div class="who">${esc(j.customer)} 様</div>
+    <div class="what">${esc(j.content)}</div>
+    <div class="foot"><span>📷 ${j.count}枚</span>${S.scope === 'all' || j.staffs.length > 1 ? `<span>担当：${esc(staffText(j))}</span>` : ''}${j.addr ? `<span>${esc(j.addr)}</span>` : ''}</div>
+  </button>`;
+}
+// 「9:00」と「16:00」を正しく並べる。時刻のない予定は、その日の最後に
+const tkey = t => { const m = String(t || '').match(/(\d{1,2}):(\d{2})/); return m ? m[1].padStart(2, '0') + m[2] : '9999'; };
+const byTime = (a, b) => (a.sdate + tkey(a.stime)).localeCompare(b.sdate + tkey(b.stime));
+function section(title, list) {
+  return `<h2>${title}（${list.length}件）</h2>` + (list.length ? list.map(card).join('') : '<div class="empty">ありません</div>');
+}
+
+function renderHome() {
+  S.screen = 'home'; S.job = null;
+  const js = mine();
+  let body;
+  if (S.view === 'list') {
+    const today = js.filter(j => j.sdate === TODAY).sort(byTime);
+    const tmr = js.filter(j => j.sdate === TOMORROW).sort(byTime);
+    const later = js.filter(j => j.sdate > TOMORROW).sort(byTime);
+    const undecided = js.filter(j => !j.sdate && j.status === '日程未定').sort((a, b) => b.warn - a.warn || b.elapsed - a.elapsed);
+    const past = js.filter(j => (j.sdate && j.sdate < TODAY) || (!j.sdate && j.status !== '日程未定'))
+      .sort((a, b) => (b.sdate || b.date).localeCompare(a.sdate || a.date)).slice(0, 30);
+    body = section('今日', today) + section('明日', tmr)
+      + (undecided.length ? section('日程未定', undecided) : '')
+      + (later.length ? section('これからの予定', later) : '')
+      + (past.length ? section('終わった予定（写真の追加用）', past) : '');
+  } else {
+    body = renderCal(js);
+  }
+  $app.innerHTML = `<div class="wrap">
+    <div class="top"><h1>予定</h1><span class="me">${esc(S.me.name)}さん</span></div>
+    <div class="seg"><button class="${S.scope === 'mine' ? 'on' : ''}" onclick="setScope('mine')">自分の予定</button>
+      <button class="${S.scope === 'all' ? 'on' : ''}" onclick="setScope('all')">全員の予定</button></div>
+    <div class="seg"><button class="${S.view === 'list' ? 'on' : ''}" onclick="setView('list')">📋 リスト</button>
+      <button class="${S.view === 'cal' ? 'on' : ''}" onclick="setView('cal')">📅 カレンダー</button></div>
+    ${body}
+  </div>
+  <div class="bar"><button class="btn sub" onclick="refresh()">↻ 更新</button>
+    <button class="btn main" onclick="go('unsch');openUnscheduled()">📷 予定外の写真</button></div>`;
+}
+function setScope(s) { S.scope = s; renderHome(); }
+function setView(v) { S.view = v; renderHome(); }
+async function refresh() {
+  loading('更新しています…');
+  try { await loadList(); renderHome(); done(); toast('最新の予定にしました'); } catch (e) { showError(e); }
+}
+
+/* ===== カレンダー ===== */
+function renderCal(js) {
+  if (!S.cal) S.cal = { y: now.getFullYear(), m: now.getMonth() };
+  if (!S.selDay) S.selDay = TODAY;
+  const { y, m } = S.cal;
+  const first = new Date(y, m, 1).getDay();
+  const days = new Date(y, m + 1, 0).getDate();
+  const cnt = {};
+  js.forEach(j => { if (j.sdate) cnt[j.sdate] = (cnt[j.sdate] || 0) + 1; });
+  let cells = [...W].map((w, i) => `<div class="dow ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${w}</div>`).join('');
+  for (let i = 0; i < first; i++) cells += '<div class="d out"></div>';
+  for (let d = 1; d <= days; d++) {
+    const key = ymd(new Date(y, m, d));
+    const dow = (first + d - 1) % 7;
+    cells += `<button class="d ${key === TODAY ? 'today' : ''} ${key === S.selDay ? 'sel' : ''} ${dow === 0 ? 'sun' : dow === 6 ? 'sat' : ''}"
+      onclick="pickDay('${key}')">${d}${cnt[key] ? `<span class="n">${cnt[key]}</span>` : ''}</button>`;
+  }
+  const dayJobs = js.filter(j => j.sdate === S.selDay).sort(byTime);
+  return `<div class="cal-head"><button onclick="moveMonth(-1)">◀</button><b>${y}年${m + 1}月</b><button onclick="moveMonth(1)">▶</button></div>
+    <div class="cal">${cells}</div>
+    ${section(jpDate(S.selDay), dayJobs)}`;
+}
+function moveMonth(d) { const t = new Date(S.cal.y, S.cal.m + d, 1); S.cal = { y: t.getFullYear(), m: t.getMonth() }; renderHome(); }
+function pickDay(k) { S.selDay = k; renderHome(); }
+
+/* ===== 案件の画面 ===== */
+async function openJob(id, push = true) {
+  loading();
+  try {
+    const j = await api('job', { id });
+    S.job = j.job; S.photos = j.photos;
+    if (push) go('job');
+    renderJob(); done(); window.scrollTo(0, 0);
+  } catch (e) { done(); toast(e.message); }
+}
+
+function renderJob() {
+  S.screen = 'job';
+  const j = S.job;
+  const when = j.sdate ? `${jpDate(j.sdate)} ${esc(j.stime)}` : (j.status === '日程未定' ? '日程未定' : jpDate(j.date));
+  const rows = [
+    ['予定', when], ['内容', esc(j.content)], ['区分', esc(j.kind)], ['場所', esc(j.addr)],
+    ['電話', j.tel ? `<a href="tel:${esc(j.tel.replace(/[^\d+]/g, ''))}">${esc(j.tel)}</a>` : ''],
+    ['施工担当', esc(staffText(j))], ['受付', esc([j.receiver, j.method].filter(Boolean).join('・'))],
+    ['状態', esc(j.status)], ['メモ', esc(j.memo)],
+  ].filter(r => r[1]);
+  const joined = j.staffs.includes(S.me.name);
+  const thumbs = S.photos.map(p => `<button onclick="viewPhoto('${esc(p.fileId)}')">${p.thumb ? `<img src="${esc(p.thumb)}" alt="">` : '📷'}</button>`).join('');
+  $app.innerHTML = `<div class="wrap">
+    <button class="back" onclick="history.back()">← もどる</button>
+    <div class="info"><div class="who">${esc(j.customer)} 様</div>
+      <dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
+      <button class="btn sub join" onclick="toggleJoin(${!joined})">${joined ? '担当から外れる' : '🙋 自分も担当に入る'}</button></div>
+    <h2>写真（${S.photos.length}枚）</h2>
+    ${S.photos.length ? `<div class="grid">${thumbs}</div>` : '<div class="empty">まだ写真はありません</div>'}
+  </div>
+  <div class="bar"><label class="btn main">＋ 写真を追加
+    <input type="file" accept="image/*" multiple onchange="addPhotos(this, '${esc(j.id)}')"></label></div>`;
+}
+
+/* ===== 施工担当に入る／外れる ===== */
+async function toggleJoin(join) {
+  if (!join && !confirm('この現場の担当から外れますか？')) return;
+  loading();
+  try {
+    const r = await api('join', { id: S.job.id, join });
+    S.job = r.job; S.photos = r.photos;
+    const j = S.jobs.find(x => x.id === r.job.id);
+    if (j) j.staffs = r.job.staffs;
+    renderJob(); done();
+    toast(join ? '担当に入りました' : '担当から外れました');
+  } catch (e) { done(); toast(e.message); }
+}
+
+/* ===== 写真の追加 ===== */
+function loadImg(file) {
+  return new Promise((res, rej) => {
+    const u = URL.createObjectURL(file);
+    const i = new Image();
+    i.onload = () => res(i);
+    i.onerror = () => { URL.revokeObjectURL(u); rej(new Error('写真を読み込めませんでした')); };
+    i._u = u; i.src = u;
+  });
+}
+function drawJpeg(img, max, q) {
+  const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  x.drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', q);
+}
+async function prepare(file) {
+  const img = await loadImg(file);
+  try { return { image: drawJpeg(img, 1600, 0.82), thumb: drawJpeg(img, 240, 0.7) }; }
+  finally { URL.revokeObjectURL(img._u); }
+}
+
+async function uploadFiles(files, jobId) {
+  let saved = 0;
+  try {
+    for (let i = 0; i < files.length; i++) {
+      loading(`写真を保存しています\n${i + 1} / ${files.length} 枚目`);
+      const p = await prepare(files[i]);
+      const r = await api('upload', { jobId, ...p });
+      if (S.job && S.job.id === jobId) S.photos.push(r.photo);
+      saved++;
+    }
+  } catch (e) {
+    done();
+    alert(`${saved + 1}枚目で止まりました（${saved}枚は保存済み）。\n${e.message}`);
+  }
+  const j = S.jobs.find(x => x.id === jobId);
+  if (j) j.count += saved;
+  return saved;
+}
+
+async function addPhotos(input, jobId) {
+  const files = Array.from(input.files || []);
+  input.value = '';
+  if (!files.length) return;
+  const saved = await uploadFiles(files, jobId);
+  renderJob(); done();
+  if (saved) toast(`${saved}枚 保存しました`);
+}
+
+async function viewPhoto(fileId) {
+  loading('写真を開いています…');
+  try {
+    const r = await api('photo', { fileId });
+    document.getElementById('viewimg').src = r.image;
+    document.getElementById('viewer').classList.add('on');
+    done();
+  } catch (e) { done(); toast(e.message); }
+}
+function closeViewer() { document.getElementById('viewer').classList.remove('on'); document.getElementById('viewimg').src = ''; }
+
+/* ===== 予定外の写真 ===== */
+function openUnscheduled() {
+  S.screen = 'unsch';
+  $app.innerHTML = `<div class="wrap">
+    <button class="back" onclick="history.back()">← もどる</button>
+    <div class="top"><h1>予定外の写真</h1></div>
+    <p style="color:var(--sub);margin-top:0">お客様名を入れて、写真を選ぶだけで保存できます。</p>
+    <label class="field"><span>お客様名（必須）</span><input id="ucust" list="custlist" placeholder="例：青木 静子" autocomplete="off"></label>
+    <datalist id="custlist">${(S.customers || []).map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+    <label class="field"><span>ひとことメモ（なくてもOK）</span><input id="umemo" placeholder="例：照明の交換" autocomplete="off"></label>
+  </div>
+  <div class="bar"><label class="btn main" onclick="return checkName()">📷 写真を選んで保存
+    <input type="file" accept="image/*" multiple onchange="saveUnscheduled(this)"></label></div>`;
+}
+function checkName() {
+  const v = document.getElementById('ucust').value.trim();
+  if (!v) { alert('先にお客様名を入れてください'); document.getElementById('ucust').focus(); return false; }
+  return true;
+}
+async function saveUnscheduled(input) {
+  const files = Array.from(input.files || []);
+  input.value = '';
+  if (!files.length) return;
+  const customer = document.getElementById('ucust').value.trim();
+  const memo = document.getElementById('umemo').value.trim();
+  loading('保存の準備をしています…');
+  try {
+    const { id } = await api('unscheduled', { customer, memo });
+    const saved = await uploadFiles(files, id);
+    loading();
+    await loadList();
+    const j = await api('job', { id });
+    S.job = j.job; S.photos = j.photos;
+    history.replaceState({ s: 'job' }, '');
+    renderJob(); done(); window.scrollTo(0, 0);
+    if (saved) toast(`${saved}枚 保存しました`);
+  } catch (e) { done(); alert(e.message); }
+}
+</script>
+</body>
+</html>
